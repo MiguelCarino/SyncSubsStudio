@@ -17,6 +17,11 @@ Time subtitles or song lyrics by hand: play the video or song, press Enter as ea
 
 Your media files and text are not uploaded. The source and output are saved to this browser's local storage every 5 seconds. The page does go online in two places: it loads YouTube's player API when it opens, and the first time the Whisper path is used it downloads a speech model of about 39 MB from Hugging Face, which the browser then caches.
 
+## Dependencies per platform
+
+Use: any current browser on Linux, macOS or Windows, nothing to install. To run a copy locally,
+serve this folder with `python3 -m http.server` and open http://localhost:8000/.
+
 ## Licensing
 
 **Mine — GNU Affero General Public License v3.0 or later.** Everything in this
