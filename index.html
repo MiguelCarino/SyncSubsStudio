@@ -33,6 +33,7 @@
          (shared across *.carino.systems) > localStorage > Gold & Black. -->
     <meta name="theme-color" content="#050505" id="carinoThemeColor">
     <script>
+    // @license magnet:?xt=urn:btih:0b31508aeb0634b347b8270c7bee4d411b5d4109&dn=agpl-3.0.txt AGPL-3.0-or-later
     (function () {
       var d = document.documentElement, t = null;
       function pick(v) { return v === 'gold' ? 'gold' : (v === 'color' || v === 'colour') ? 'color' : null; }
@@ -45,6 +46,7 @@
       var meta = document.getElementById('carinoThemeColor');
       if (meta) meta.content = t === 'gold' ? '#050505' : (dark ? '#0e1420' : '#eef3fc');
     })();
+    // @license-end
     </script>
     <link rel="stylesheet" href="fonts/carino-fonts.css">
     <link rel="stylesheet" href="carino-ui.css">
@@ -136,13 +138,14 @@
 <!-- What this page must say: the navbar shows it in its About window. -->
 <div data-carino-about hidden>
   <p><span><span data-i18n>Runs in your browser. Nothing you add here is uploaded.</span> <span class="pl-also" data-i18n>YouTube videos load from YouTube. In Chrome the mic goes to Google’s speech servers; Whisper downloads its model from Hugging Face.</span></span></p>
+  <p><a href="jslicense.html" rel="jslicense" data-i18n>JavaScript licence information</a></p>
 </div>
 
 
     <div class="sub-actions" data-carino-actions>
         <button type="button" class="cs-btn ws-toggle" data-ws-toggle data-priority="1" aria-label="Controls">☰ <span class="ws-toggle-lbl" data-i18n>Controls</span></button>
-        <button type="button" class="cs-btn" onclick="download('lrc')" title="Download .lrc">LRC</button>
-        <button type="button" class="cs-btn" data-priority="1" onclick="download('srt')" title="Download .srt">SRT</button>
+        <button type="button" class="cs-btn" data-action="download" data-type="lrc" title="Download .lrc">LRC</button>
+        <button type="button" class="cs-btn" data-priority="1" data-action="download" data-type="srt" title="Download .srt">SRT</button>
     </div>
 
     <div class="ws" role="main" id="workstation">
@@ -151,12 +154,12 @@
             <div class="t-label" data-i18n>Media</div>
             <div class="rail-row">
                 <input type="text" class="input" id="ytUrl" placeholder="YouTube URL...">
-                <button class="btn" onclick="loadYT()" data-i18n>Load YT</button>
+                <button class="btn" data-action="loadYT" data-i18n>Load YT</button>
             </div>
             <input type="file" id="mediaInput" class="hidden" accept="video/*,audio/*">
             <div class="rail-row">
-                <button class="btn" onclick="document.getElementById('mediaInput').click()" data-i18n>Local File</button>
-                <select class="select" id="speedRate" aria-label="Playback speed" onchange="setRate(this.value)">
+                <button class="btn" data-action="pick" data-target="mediaInput" data-i18n>Local File</button>
+                <select class="select" id="speedRate" aria-label="Playback speed" data-change="setRate">
                     <option value="0.5">0.5x</option>
                     <option value="0.75">0.75x</option>
                     <option value="1" selected>1.0x</option>
@@ -168,10 +171,10 @@
             <div class="t-label" data-i18n>Script</div>
             <input type="file" id="subImport" class="hidden" accept=".srt,.lrc,.ass">
             <div class="rail-row">
-                <button class="btn" onclick="document.getElementById('subImport').click()" data-i18n>Import Script</button>
+                <button class="btn" data-action="pick" data-target="subImport" data-i18n>Import Script</button>
             </div>
             <div class="rail-row">
-                <button class="btn" id="micBtn" onclick="toggleMic()" data-i18n>Mic</button>
+                <button class="btn" id="micBtn" data-action="toggleMic" data-i18n>Mic</button>
                 <select class="select" id="speechLang" aria-label="Speech recognition language">
                     <option value="en-US">EN</option>
                     <option value="es-ES">ES</option>
@@ -185,7 +188,7 @@
                     <option value="ru-RU">RU</option>
                     <option value="ar-SA">AR</option>
                 </select>
-                <button class="btn" id="autoBtn" onclick="toggleAuto()" title="Auto-submit on silence" data-i18n>Auto</button>
+                <button class="btn" id="autoBtn" data-action="toggleAuto" title="Auto-submit on silence" data-i18n>Auto</button>
             </div>
             <p class="rail-note" data-i18n>In Chrome, the mic is transcribed by Google’s speech servers (Edge uses Microsoft’s). Other browsers use Whisper, which runs here after downloading a 39 MB model from Hugging Face once.</p>
 
@@ -208,8 +211,8 @@
         <div id="videoModule" class="module" style="flex-shrink:0;">
             <div class="module-toolbar">
                 <span class="module-label" data-i18n>Monitor</span>
-                <button class="cs-btn" onclick="togglePlay()" data-i18n>Play/Pause</button>
-                <button class="cs-btn" onclick="popOut('videoModule')" data-i18n>Pop-out</button>
+                <button class="cs-btn" data-action="togglePlay" data-i18n>Play/Pause</button>
+                <button class="cs-btn" data-action="popOut" data-module="videoModule" data-i18n>Pop-out</button>
             </div>
             <div id="mediaContainer" class="empty">
                 <!-- Empty state: leaves as soon as a video or song is loaded. -->
@@ -237,7 +240,7 @@
             <div id="sourceModule" class="module">
                 <div class="module-toolbar">
                     <span class="module-label" data-i18n>Source</span>
-                    <button class="cs-btn" onclick="popOut('sourceModule')" data-i18n>Pop-out</button>
+                    <button class="cs-btn" data-action="popOut" data-module="sourceModule" data-i18n>Pop-out</button>
                 </div>
                 <div id="liveTranscriptBar" class="transcript-bar hidden">
                     <div class="transcript-dot"></div>
@@ -249,8 +252,8 @@
             <div id="outputModule" class="module">
                 <div class="module-toolbar">
                     <span class="module-label" data-i18n>Output</span>
-                    <button class="cs-btn" onclick="smartStrip()" data-i18n>Strip</button>
-                    <button class="cs-btn" onclick="popOut('outputModule')" data-i18n>Pop-out</button>
+                    <button class="cs-btn" data-action="smartStrip" data-i18n>Strip</button>
+                    <button class="cs-btn" data-action="popOut" data-module="outputModule" data-i18n>Pop-out</button>
                 </div>
                 <textarea id="outputArea" class="output-text" aria-label="Synced output"></textarea>
             </div>
@@ -261,6 +264,7 @@
     </div>
 
 <script>
+    // @license magnet:?xt=urn:btih:0b31508aeb0634b347b8270c7bee4d411b5d4109&dn=agpl-3.0.txt AGPL-3.0-or-later
     // --- STATE & UTILS ---
     let mode = 'local'; // 'local' or 'yt'
     let ytPlayer = null;
@@ -706,6 +710,25 @@
         a.download = `sync_export.${type}`;
         a.click();
     }
+
+    // --- CONTROLS ---
+    // Buttons name their action in data-action (data-change for selects).
+    // Listeners go on each control rather than on the document, so a module
+    // moved into a pop-out window takes its working buttons with it.
+    const ACTIONS = {
+        download: (el) => download(el.dataset.type),
+        loadYT, toggleMic, toggleAuto, togglePlay, smartStrip,
+        pick: (el) => document.getElementById(el.dataset.target).click(),
+        popOut: (el) => popOut(el.dataset.module)
+    };
+    const CHANGES = { setRate: (el) => setRate(el.value) };
+    document.querySelectorAll('[data-action]').forEach(el => {
+        if (ACTIONS[el.dataset.action]) el.addEventListener('click', (e) => ACTIONS[el.dataset.action](el, e));
+    });
+    document.querySelectorAll('[data-change]').forEach(el => {
+        if (CHANGES[el.dataset.change]) el.addEventListener('change', (e) => CHANGES[el.dataset.change](el, e));
+    });
+    // @license-end
 </script>
   <script src="carino-navbar.js" data-app="SyncSubs" data-repo="SyncSubsStudio" data-license="AGPL-3.0" defer></script>
   <script src="carino-theme.js" data-mark="logo.svg" data-mark-color="logo-color.svg" defer></script>

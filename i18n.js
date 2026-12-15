@@ -6,6 +6,7 @@
 
 const I18N = {
     es: {
+        "JavaScript licence information": "Información de licencias de JavaScript",
         "More": "Más",
         "Playback speed": "Velocidad de reproducción",
         "Speech recognition language": "Idioma del reconocimiento de voz",
@@ -69,6 +70,7 @@ const I18N = {
         "Controls": "Controles",
     },
     'pt-BR': {
+        "JavaScript licence information": "Informações de licença do JavaScript",
         "More": "Mais",
         "Playback speed": "Velocidade de reprodução",
         "Speech recognition language": "Idioma do reconhecimento de voz",
@@ -126,6 +128,7 @@ const I18N = {
         "Controls": "Controles",
     },
     ja: {
+        "JavaScript licence information": "JavaScriptのライセンス情報",
         "More": "その他",
         "Playback speed": "再生速度",
         "Speech recognition language": "音声認識の言語",
@@ -183,6 +186,7 @@ const I18N = {
         "Controls": "コントロール",
     },
     ru: {
+        "JavaScript licence information": "Сведения о лицензиях JavaScript",
         "More": "Ещё",
         "Playback speed": "Скорость воспроизведения",
         "Speech recognition language": "Язык распознавания речи",
