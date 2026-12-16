@@ -6,7 +6,7 @@
 
 const I18N = {
     es: {
-        "JavaScript licence information": "Información de licencias de JavaScript",
+        "JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.": "JavaScript: cada script que ejecuta esta página es software libre, listado con su licencia y su código fuente para GNU LibreJS.",
         "More": "Más",
         "Playback speed": "Velocidad de reproducción",
         "Speech recognition language": "Idioma del reconocimiento de voz",
@@ -70,7 +70,7 @@ const I18N = {
         "Controls": "Controles",
     },
     'pt-BR': {
-        "JavaScript licence information": "Informações de licença do JavaScript",
+        "JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.": "JavaScript: cada script que esta página executa é software livre, listado com sua licença e seu código-fonte para o GNU LibreJS.",
         "More": "Mais",
         "Playback speed": "Velocidade de reprodução",
         "Speech recognition language": "Idioma do reconhecimento de voz",
@@ -128,7 +128,7 @@ const I18N = {
         "Controls": "Controles",
     },
     ja: {
-        "JavaScript licence information": "JavaScriptのライセンス情報",
+        "JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.": "JavaScript：このページが実行するスクリプトはすべて自由ソフトウェアです。GNU LibreJS 向けに、それぞれのライセンスとソースを掲載しています。",
         "More": "その他",
         "Playback speed": "再生速度",
         "Speech recognition language": "音声認識の言語",
@@ -186,7 +186,7 @@ const I18N = {
         "Controls": "コントロール",
     },
     ru: {
-        "JavaScript licence information": "Сведения о лицензиях JavaScript",
+        "JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.": "JavaScript: все скрипты этой страницы — свободные программы; их лицензии и исходный код перечислены для GNU LibreJS.",
         "More": "Ещё",
         "Playback speed": "Скорость воспроизведения",
         "Speech recognition language": "Язык распознавания речи",
